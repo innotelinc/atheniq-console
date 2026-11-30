@@ -322,6 +322,21 @@ check(Boolean(offline.data?.course?.modules?.length), "the bundle includes the c
 const anonymousOffline = await call(`/offline?courseId=${encodeURIComponent(course.id)}`, { raw: true });
 check(anonymousOffline.status === 401, "the bundle is not public");
 
+// The free tier keeps one course on the device. A second one is refused **by the
+// server**, and the refusal tells the app what to sell - a client that cleared
+// its own storage would otherwise get a fresh quota.
+// A second *free* course, enrolled first: the quota is checked after the
+// enrolment, so an unenrolled course would answer 409 and prove nothing.
+const another = catalog.data.courses.find(
+  (candidate) => candidate.id !== course.id && !candidate.price?.amountCents,
+);
+const anotherEnrol = await call("/enrollments", { method: "POST", body: { courseId: another.id }, token });
+check(anotherEnrol.data?.enrollment?.access === "open", `a second free course is enrolled (${another.code})`);
+
+const overQuota = await call(`/offline?courseId=${encodeURIComponent(another.id)}`, { token });
+check(overQuota.status === 402, "a free account cannot keep a second course offline");
+check(overQuota.upgrade === "plus", "the refusal points at AthenIQ Plus");
+
 const push = await call("/push/register", {
   method: "POST",
   body: { token: "ExponentPushToken[test-device]" },
@@ -361,6 +376,70 @@ check(
   sync.status === 503 || (sync.status === 200 && sync.data?.plan === "free"),
   "premium sync answers, configured or with a clear refusal",
 );
+
+const anonymousInsights = await call("/analytics", { raw: true });
+check(anonymousInsights.status === 401, "insights are not public");
+
+const anonymousSync = await call("/premium/sync", { method: "POST", raw: true });
+check(anonymousSync.status === 401, "a plan sync needs a learner");
+
+// --- AthenIQ Plus: the entitlement itself ---------------------------------
+// The only thing that may create a membership is the receipt layer, so the test
+// uses the same door a renewal does: RevenueCat's webhook. Without its token the
+// endpoint is deliberately closed, and the entitled half is skipped rather than
+// pretended.
+const WEBHOOK_TOKEN = (process.env.REVENUECAT_WEBHOOK_TOKEN || "").trim();
+if (!WEBHOOK_TOKEN) {
+  skip("Plus entitlement: no REVENUECAT_WEBHOOK_TOKEN on this console");
+} else {
+  const webhook = (body, authorization = `Bearer ${WEBHOOK_TOKEN}`) =>
+    fetch(`${BASE}/api/internal/revenuecat/webhook`, {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization },
+      body: JSON.stringify(body),
+    }).then(async (response) => ({ status: response.status, body: await response.json().catch(() => ({})) }));
+
+  const refused = await webhook({}, "Bearer not-the-token");
+  check(refused.status === 401, "the webhook refuses a token that is not the configured one");
+
+  const event = {
+    id: "evt-test-initial",
+    type: "INITIAL_PURCHASE",
+    app_user_id: registered.data.learner.id,
+    product_id: "institute.atheniq.plus.monthly",
+    purchased_at_ms: Date.now(),
+    expiration_at_ms: Date.now() + 30 * 24 * 60 * 60 * 1000,
+    store: "APP_STORE",
+  };
+  const granted = await webhook({ event });
+  check(granted.status === 200 && granted.body?.stored === true, "a purchase event is stored");
+
+  const paidPlan = await call("/premium", { token });
+  check(paidPlan.data?.plan === "plus", "the learner is on Plus after the purchase");
+  check(paidPlan.data?.features?.coach === true, "Plus unlocks the study coach");
+  check(paidPlan.data?.features?.analytics === true, "Plus unlocks study analytics");
+  check(paidPlan.data?.offline?.limit === null, "Plus removes the offline limit");
+
+  const paidCoach = await call("/coach", {
+    method: "POST",
+    body: { question: "What is a trial balance?", courseId: course.id },
+    token,
+  });
+  check(paidCoach.status === 200 && Boolean(paidCoach.data?.answer), "the coach answers a Plus learner");
+
+  const paidInsights = await call("/analytics", { token });
+  check(paidInsights.status === 200, "insights open for a Plus learner");
+  check(paidInsights.data?.totals?.enrolled >= 1, "the insights count the learner's enrolments");
+
+  const secondBundle = await call(`/offline?courseId=${encodeURIComponent(another.id)}`, { token });
+  check(secondBundle.status === 200, "Plus keeps a second course offline");
+
+  // The same delivery arriving twice must not extend anything or double-write.
+  const replayed = await webhook({ event });
+  check(replayed.status === 200, "a replayed event is accepted idempotently");
+  const afterReplay = await call("/premium", { token });
+  check(afterReplay.data?.expiresAt === paidPlan.data?.expiresAt, "the replay did not move the expiry");
+}
 
 await restorePrice(change);
 

@@ -18,6 +18,10 @@ jobs:
       AUTH_NAME: "CI Registrar"
       AUTH_SECRET: "ci-secret-not-a-production-key"
       AUTH_REQUIRE_2FA: "off"
+      # The contract test grants Plus the way a renewal does, through the
+      # receipt webhook. This is a test token, not a store credential: it only
+      # opens the endpoint inside this job's throwaway console.
+      REVENUECAT_WEBHOOK_TOKEN: "ci-webhook-token-not-a-store-secret"
       NEXT_TELEMETRY_DISABLED: "1"
     steps:
       - uses: actions/checkout@v4
@@ -53,6 +57,7 @@ jobs:
           MOBILE_API: "http://localhost:3100"
           STAFF_EMAIL: "ci-registrar@innotel.us"
           STAFF_PASSWORD: "ci-console-password-1"
+          REVENUECAT_WEBHOOK_TOKEN: "ci-webhook-token-not-a-store-secret"
         run: npm run test:mobile-api
 
       - name: Console log on failure
