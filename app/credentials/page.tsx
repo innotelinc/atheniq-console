@@ -3,6 +3,7 @@ import { getDb } from "@/lib/store";
 import { shortDate } from "@/lib/format";
 import { Badge, Card, Empty, PageHead, Stat, Topbar, Crumbs } from "@/components/ui";
 import { IssueCredentialForm } from "@/components/IssueCredentialForm";
+import { isPlusLearner, plusFirst, plusLearnerKeys } from "@/lib/premium";
 
 export const dynamic = "force-dynamic";
 
@@ -15,9 +16,16 @@ export default async function CredentialsPage({
   const db = getDb();
   const status = params.status ?? "";
 
-  const credentials = db.credentials
-    .filter((credential) => (status ? credential.status === status : true))
-    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  // Newest first, then Plus members ahead of everyone else: the queue order a
+  // registrar works down. Priority is a tie-breaker, not a bypass.
+  const plusKeys = plusLearnerKeys(db);
+  const credentials = plusFirst(
+    db,
+    db.credentials
+      .filter((credential) => (status ? credential.status === status : true))
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
+    (credential) => ({ email: credential.learner.email }),
+  );
 
   const issued = db.credentials.filter((c) => ["issued", "signed"].includes(c.status)).length;
   const pending = db.credentials.filter((c) => ["queued_local", "partial", "failed", "draft"].includes(c.status)).length;
@@ -100,6 +108,11 @@ export default async function CredentialsPage({
                         <td>
                           <div className="small">{credential.learner.name}</div>
                           <div className="tiny muted">{credential.learner.email}</div>
+                          {isPlusLearner(plusKeys, { email: credential.learner.email }) && (
+                            <span className="chip ok" title="AthenIQ Plus member: seen first in this queue">
+                              Plus
+                            </span>
+                          )}
                         </td>
                         <td>
                           <Badge status={credential.status} />
