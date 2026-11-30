@@ -577,6 +577,28 @@ export interface Activity {
   actor?: ActorRef | null;
 }
 
+/** A learner's paid or granted membership. One row per learner. */
+export interface Membership {
+  learnerId: string;
+  plan: "plus";
+  status: "active" | "granted" | "expired" | "refunded";
+  store: "app_store" | "play_store" | "revenuecat" | "granted";
+  productId: string | null;
+  originalTransactionId: string | null;
+  startedAt: string;
+  /** null means the grant does not expire (a registrar's decision). */
+  expiresAt: string | null;
+  updatedAt: string;
+  lastEventId: string | null;
+}
+
+/** A course the learner has asked to keep on the device. */
+export interface CourseDownload {
+  learnerId: string;
+  courseId: string;
+  at: string;
+}
+
 export interface Database {
   version: number;
   staff: Staff[];
@@ -586,6 +608,9 @@ export interface Database {
   learners: Learner[];
   enrollments: Enrollment[];
   purchases: Purchase[];
+  /** Paid or granted memberships, and the offline quota they relax. */
+  memberships: Membership[];
+  downloads: CourseDownload[];
   completions: Completion[];
   news: NewsPost[];
   credentials: Credential[];

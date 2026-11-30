@@ -1,7 +1,8 @@
-import { getDb } from "@/lib/store";
+import { getDb, mutate } from "@/lib/store";
 import { fail, ok, preflight } from "@/lib/mobile-api";
 import { bearerIdentity } from "@/lib/mobile-auth";
 import { accessOpen } from "@/lib/mobile-commerce";
+import { FREE_OFFLINE_COURSES, downloadAllowed, recordDownload } from "@/lib/premium";
 import { buildLesson, courseLessonCount, findLesson } from "@/lib/lesson-content";
 import { courseDetail } from "@/lib/mobile-shape";
 
@@ -34,6 +35,17 @@ export async function GET(request: Request) {
   if (!accessOpen(enrollment.access)) {
     return fail("This course opens once the registrar confirms your payment.", 402);
   }
+
+  // The quota lives on the server so clearing the app does not reset it, and so
+  // a modified client cannot talk its way past the free tier.
+  if (!downloadAllowed(db, identity.sub, course.id)) {
+    return fail(
+      `Free accounts keep ${FREE_OFFLINE_COURSES} course offline. AthenIQ Plus keeps the whole library.`,
+      402,
+      { upgrade: "plus" },
+    );
+  }
+  await mutate((database) => recordDownload(database, identity.sub, course.id));
 
   const programNames = new Map(db.programs.map((program) => [program.id, program.name]));
   const flat = course.modules.flatMap((module) =>

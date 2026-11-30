@@ -2,6 +2,7 @@ import { getDb } from "@/lib/store";
 import { fail, ok, preflight } from "@/lib/mobile-api";
 import { bearerIdentity } from "@/lib/mobile-auth";
 import { catalogCard, progressOf } from "@/lib/mobile-shape";
+import { premiumSnapshot } from "@/lib/premium";
 
 export const dynamic = "force-dynamic";
 
@@ -71,6 +72,7 @@ export async function GET(request: Request) {
     },
     enrollments,
     credentials,
+    premium: premiumSnapshot(db, learner.id),
   });
 }
 

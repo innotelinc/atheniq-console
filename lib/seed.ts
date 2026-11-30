@@ -1047,6 +1047,8 @@ export function buildSeed(): Database {
     loginSessions: [],
     enrollments: [],
     purchases: [],
+    memberships: [],
+    downloads: [],
     news: [],
     courses: Array.from(courses.values()),
     programs,

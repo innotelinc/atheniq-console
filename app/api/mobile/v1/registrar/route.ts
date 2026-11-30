@@ -1,6 +1,7 @@
 import { getDb } from "@/lib/store";
 import { fail, ok, preflight } from "@/lib/mobile-api";
 import { bearerIdentity } from "@/lib/mobile-auth";
+import { isPlusLearner, plusFirst, plusLearnerKeys } from "@/lib/premium";
 
 export const dynamic = "force-dynamic";
 
@@ -15,10 +16,17 @@ export async function GET(request: Request) {
   const weekAgo = new Date(now - 7 * 24 * 60 * 60 * 1000).toISOString();
 
   const active = db.enrollments.filter((enrollment) => !enrollment.completedAt);
-  const queue = db.credentials
-    .filter((credential) => credential.status === "queued_local" || credential.status === "submitted" || credential.status === "partial" || credential.status === "signed")
-    .slice()
-    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  // Plus members ahead of everyone else, newest first inside each group: the
+  // order a registrar works down. Priority is a tie-breaker, not a bypass.
+  const plusKeys = plusLearnerKeys(db);
+  const queue = plusFirst(
+    db,
+    db.credentials
+      .filter((credential) => credential.status === "queued_local" || credential.status === "submitted" || credential.status === "partial" || credential.status === "signed")
+      .slice()
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
+    (credential) => ({ email: credential.learner.email }),
+  )
     .slice(0, 25)
     .map((credential) => ({
       id: credential.id,
@@ -30,6 +38,7 @@ export async function GET(request: Request) {
       verifyId: credential.verifyId,
       createdAt: credential.createdAt,
       detail: credential.timeline[credential.timeline.length - 1]?.label ?? "",
+      plus: isPlusLearner(plusKeys, { email: credential.learner.email }),
     }));
 
   return ok({

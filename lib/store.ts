@@ -43,6 +43,8 @@ function readFromDisk(): Database | null {
       enrollment.purchaseId = enrollment.purchaseId ?? null;
     }
     if (!Array.isArray(parsed.purchases)) parsed.purchases = [];
+    if (!Array.isArray(parsed.memberships)) parsed.memberships = [];
+    if (!Array.isArray(parsed.downloads)) parsed.downloads = [];
     if (!Array.isArray(parsed.news)) parsed.news = [];
     if (!Array.isArray(parsed.learners)) parsed.learners = [];
     for (const learner of parsed.learners) learner.mailbox = learner.mailbox ?? null;
