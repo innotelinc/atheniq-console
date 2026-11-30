@@ -18,11 +18,13 @@ import {
 } from "@/components/ui";
 import { api, errorMessage, type MyLearning } from "@/lib/api";
 import { useSession } from "@/lib/session";
+import { usePremium } from "@/lib/premium";
 import { colors, radius, space, type } from "@/lib/theme";
 
 export default function MyLearningScreen() {
   const router = useRouter();
   const { learner } = useSession();
+  const { isPlus } = usePremium();
   const [data, setData] = useState<MyLearning | null>(null);
   const [error, setError] = useState("");
 
@@ -93,6 +95,17 @@ export default function MyLearningScreen() {
               <Stat label="Credits earned" value={data.stats.credits} />
               <Stat label="Certificates" value={data.stats.certificates} />
             </View>
+          </Card>
+        ) : null}
+
+        {learner ? (
+          <Card style={{ gap: space(2.5) }}>
+            <View style={styles.rowBetween}>
+              <Text style={styles.courseTitle}>Study tools</Text>
+              <Chip label={isPlus ? "Plus" : "Plus · locked"} tone={isPlus ? "brand" : "default"} />
+            </View>
+            <Button label="AI study coach" variant="ghost" onPress={() => router.push("/coach")} />
+            <Button label="Insights" variant="ghost" onPress={() => router.push("/insights")} />
           </Card>
         ) : null}
 

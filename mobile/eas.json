@@ -1,0 +1,44 @@
+{
+  "cli": {
+    "version": ">= 16.0.0",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "channel": "development",
+      "env": {
+        "EXPO_PUBLIC_API_BASE": "https://console.atheniq.institute",
+        "EXPO_PUBLIC_SITE_URL": "https://atheniq.institute"
+      }
+    },
+    "preview": {
+      "distribution": "internal",
+      "channel": "preview",
+      "env": {
+        "EXPO_PUBLIC_API_BASE": "https://console.atheniq.institute",
+        "EXPO_PUBLIC_SITE_URL": "https://atheniq.institute"
+      }
+    },
+    "production": {
+      "channel": "production",
+      "autoIncrement": true,
+      "env": {
+        "EXPO_PUBLIC_API_BASE": "https://console.atheniq.institute",
+        "EXPO_PUBLIC_SITE_URL": "https://atheniq.institute"
+      }
+    }
+  },
+  "submit": {
+    "production": {
+      "ios": {
+        "ascAppId": "6835960485",
+        "teamId": "BH7WW2BR39"
+      },
+      "android": {
+        "track": "internal"
+      }
+    }
+  }
+}

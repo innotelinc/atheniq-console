@@ -16,6 +16,8 @@ const KEY = "atheniq.session";
 export interface StoredSession {
   role: "learner" | "staff";
   token: string;
+  /** The learner id the server knows; also the RevenueCat app user id. */
+  id?: string;
   name: string;
   email: string;
   staffRole?: "registrar" | "publisher";
@@ -77,6 +79,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
     const next: StoredSession = {
       role: "learner",
       token: result.token,
+      id: result.learner.id,
       name: result.learner.name,
       email: result.learner.email,
       programId: result.learner.programId,

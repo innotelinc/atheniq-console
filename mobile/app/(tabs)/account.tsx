@@ -4,12 +4,14 @@ import { useRouter } from "expo-router";
 import { Body, Button, Card, Chip, Divider, Muted, Screen } from "@/components/ui";
 import { API_BASE } from "@/lib/api";
 import { useSession } from "@/lib/session";
+import { usePremium } from "@/lib/premium";
 import { enableNotifications } from "@/lib/push";
 import { colors, space, type } from "@/lib/theme";
 
 export default function AccountScreen() {
   const router = useRouter();
   const { session, learner, staff, signOut } = useSession();
+  const { isPlus } = usePremium();
   const [pushNote, setPushNote] = useState("");
   const [pushBusy, setPushBusy] = useState(false);
 
@@ -53,6 +55,21 @@ export default function AccountScreen() {
             </>
           ) : null}
         </Card>
+
+        {learner ? (
+          <Card style={{ gap: space(2.5) }}>
+            <View style={styles.row}>
+              <Text style={styles.rowLabel}>Plan</Text>
+              <Chip label={isPlus ? "AthenIQ Plus" : "Free"} tone={isPlus ? "brand" : "default"} />
+            </View>
+            <Divider />
+            <Button
+              label={isPlus ? "Manage AthenIQ Plus" : "Upgrade to AthenIQ Plus"}
+              variant={isPlus ? "ghost" : "primary"}
+              onPress={() => router.push("/premium")}
+            />
+          </Card>
+        ) : null}
 
         {!session ? (
           <>

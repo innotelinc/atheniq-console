@@ -2,10 +2,12 @@
  * One client for the console's mobile API.
  *
  * The base URL is baked in at build time from EXPO_PUBLIC_API_BASE; the default
- * is the school's own registrar host. Every call is JSON over HTTPS and carries
- * a bearer token when the person is signed in.
+ * is the console host. It is not the registrar name: since 30 Nov 2026
+ * `registrar.atheniq.institute` serves the institution's own console, which has
+ * no mobile API. Every call is JSON over HTTPS and carries a bearer token when
+ * the person is signed in.
  */
-const RAW_BASE = process.env.EXPO_PUBLIC_API_BASE || "https://registrar.atheniq.institute";
+const RAW_BASE = process.env.EXPO_PUBLIC_API_BASE || "https://console.atheniq.institute";
 export const API_BASE = RAW_BASE.replace(/\/+$/, "");
 
 export class ApiError extends Error {
@@ -144,6 +146,7 @@ export interface StaffSession {
 }
 
 export interface MyLearning {
+  premium?: PremiumState;
   learner: {
     id: string;
     name: string;
@@ -187,6 +190,65 @@ export interface OfflineBundle {
   course: CourseDetail;
   lessons: LessonContent[];
   curriculum: { id: string; title: string; lessons: { id: string; title: string; type: string; minutes: number; module: string }[] }[];
+}
+
+/**
+ * AthenIQ Plus.
+ *
+ * The server decides the plan; the app only draws it. `limit: null` means no
+ * limit, which is what Plus gets for offline courses.
+ */
+export interface PremiumState {
+  plan: "free" | "plus";
+  status: "free" | "active" | "granted" | "expired" | "refunded";
+  source: string | null;
+  productId: string | null;
+  startedAt: string | null;
+  expiresAt: string | null;
+  features: {
+    offlineCourses: number | null;
+    coach: boolean;
+    analytics: boolean;
+    priorityReview: boolean;
+  };
+  offline: { used: number; limit: number | null };
+  products: { id: string; label: string; period: string }[];
+  storeConfigured?: boolean;
+}
+
+export interface CoachReply {
+  answer: string;
+  source: "model" | "rules";
+  courseId: string | null;
+}
+
+export interface Insights {
+  generatedAt: string;
+  totals: {
+    enrolled: number;
+    active: number;
+    completed: number;
+    credits: number;
+    lessonsDone: number;
+    minutesRemaining: number;
+    daysSinceLastStudy: number | null;
+  };
+  courses: {
+    id: string;
+    code: string;
+    title: string;
+    percent: number;
+    done: number;
+    total: number;
+    credits: number;
+    completedAt: string | null;
+    enrolledAt: string;
+    pacePerWeek: number;
+    remainingMinutes: number;
+    lastSeenAt: string;
+  }[];
+  focus: { courseId: string; course: string; module: string; percent: number }[];
+  note: string | null;
 }
 
 export interface RegistrarOverview {
@@ -290,6 +352,12 @@ export const api = {
       body,
       token,
     }),
+  premium: (token: string) => request<PremiumState>("/premium", { token }),
+  syncPremium: (token: string) =>
+    request<PremiumState>("/premium/sync", { method: "POST", token }),
+  coach: (token: string, body: { question: string; courseId?: string; lessonId?: string }) =>
+    request<CoachReply>("/coach", { method: "POST", body, token }),
+  insights: (token: string) => request<Insights>("/analytics", { token }),
   registrar: (token: string) => request<RegistrarOverview>("/registrar", { token }),
   issue: (token: string, credentialId: string) =>
     request<{ credentialId: string; status: string; verifyId?: string }>("/registrar/issue", {

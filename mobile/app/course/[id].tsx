@@ -15,7 +15,7 @@ import {
   Muted,
   ProgressBar,
 } from "@/components/ui";
-import { api, errorMessage, priceLabel, type CourseDetail, type PurchaseInfo } from "@/lib/api";
+import { ApiError, api, errorMessage, priceLabel, type CourseDetail, type PurchaseInfo } from "@/lib/api";
 import { useSession } from "@/lib/session";
 import { downloadCourse, readCourse, removeCourse, type CachedCourse } from "@/lib/offline";
 import { colors, radius, space, type } from "@/lib/theme";
@@ -35,6 +35,7 @@ export default function CourseScreen() {
   const [cached, setCached] = useState<CachedCourse | null>(null);
   const [downloading, setDownloading] = useState(false);
   const [fromCache, setFromCache] = useState(false);
+  const [upgrade, setUpgrade] = useState(false);
 
   const load = useCallback(async () => {
     const stored = await readCourse(id);
@@ -119,12 +120,18 @@ export default function CourseScreen() {
   const download = async () => {
     if (!learner || !course) return;
     setDownloading(true);
+    setUpgrade(false);
     try {
       const stored = await downloadCourse(course.id, learner.token);
       setCached(stored);
       setNotice(`Downloaded ${stored.lessons.length} lessons for offline reading.`);
     } catch (caught) {
-      setError(errorMessage(caught));
+      if (caught instanceof ApiError && caught.payload.upgrade === "plus") {
+        setNotice(errorMessage(caught));
+        setUpgrade(true);
+      } else {
+        setError(errorMessage(caught));
+      }
     } finally {
       setDownloading(false);
     }
@@ -312,6 +319,9 @@ export default function CourseScreen() {
                 loading={downloading}
               />
             )}
+            {upgrade ? (
+              <Button label="See AthenIQ Plus" variant="quiet" onPress={() => router.push("/premium")} />
+            ) : null}
           </Card>
         )}
 

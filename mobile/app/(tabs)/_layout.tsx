@@ -29,6 +29,13 @@ export default function TabLayout() {
       }}
     >
       <Tabs.Screen
+        name="institute"
+        options={{
+          title: "Institute",
+          tabBarIcon: ({ focused }) => <Glyph mark="▲" focused={focused} />,
+        }}
+      />
+      <Tabs.Screen
         name="learn"
         options={{
           title: "Courses",
