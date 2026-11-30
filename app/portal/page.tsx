@@ -35,6 +35,9 @@ export default async function PortalPage() {
 
   const view = await portalView(db, learner);
   const cardPay = paymentsEnabled();
+  // The AI classroom is offered only where a bridge is configured; a portal
+  // without one must not show a button that cannot work.
+  const aiClassroom = Boolean((process.env.ATHENIQ_BRIDGE_URL ?? "").trim());
 
   return (
     <div className="portal">
@@ -140,6 +143,11 @@ export default async function PortalPage() {
                 {course.coursewareUrl && course.access !== "pending_payment" ? (
                   <a className="btn small" href={course.coursewareUrl}>
                     Open course
+                  </a>
+                ) : null}
+                {aiClassroom && course.access !== "pending_payment" ? (
+                  <a className="btn small" href={`/api/classrooms/launch?enrollmentId=${course.id}`}>
+                    AI classroom
                   </a>
                 ) : null}
               </li>
