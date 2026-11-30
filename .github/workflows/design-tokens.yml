@@ -1,0 +1,22 @@
+name: Design tokens
+
+# The palette bug that motivated this job was invisible to every other check: a
+# token kept its name and changed role, so text stayed valid CSS at 1.2:1. This
+# measures the pairs app/globals.css actually combines and fails under 4.5:1 for
+# small text, 3:1 for large text and rules. No browser, no dependencies.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  contrast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Measure the token pairs the stylesheet uses
+        run: node scripts/contrast-check.mjs

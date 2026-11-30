@@ -329,6 +329,39 @@ const push = await call("/push/register", {
 });
 check(push.status === 200 && push.data?.registered, "a device token registers");
 
+// --- AthenIQ Plus: the free tier's contract -------------------------------
+// These four routes are what the app's coach, insights and Plus screens call.
+// They were served from production for hours while uncommitted, so the checks
+// live here rather than in a manual probe someone has to remember to run.
+const plan = await call("/premium", { token });
+check(plan.status === 200 && plan.data?.plan === "free", "a new learner is on the free plan");
+check(plan.data?.features?.coach === false, "the free plan has no study coach");
+check(plan.data?.features?.analytics === false, "the free plan has no study analytics");
+check(plan.data?.offline?.limit === 1, "the free plan keeps one course offline");
+check(Array.isArray(plan.data?.products) && plan.data.products.length > 0, "the plan lists what Plus sells");
+
+const anonymousPlan = await call("/premium", { raw: true });
+check(anonymousPlan.status === 401, "the plan is not public");
+
+const coach = await call("/coach", {
+  method: "POST",
+  body: { question: "What is a trial balance?" },
+  token,
+});
+check(coach.status === 402 && coach.upgrade === "plus", "the coach is refused for a free account");
+
+const insights = await call("/analytics", { token });
+check(insights.status === 402 && insights.upgrade === "plus", "insights are refused for a free account");
+
+const anonymousCoach = await call("/coach", { method: "POST", body: { question: "hello" }, raw: true });
+check(anonymousCoach.status === 401, "the coach is not public");
+
+const sync = await call("/premium/sync", { method: "POST", token });
+check(
+  sync.status === 503 || (sync.status === 200 && sync.data?.plan === "free"),
+  "premium sync answers, configured or with a clear refusal",
+);
+
 await restorePrice(change);
 
 console.log("");
