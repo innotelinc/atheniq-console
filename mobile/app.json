@@ -10,7 +10,7 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "institute.atheniq.app",
-      "buildNumber": "5",
+      "buildNumber": "6",
       "infoPlist": {
         "NSAppTransportSecurity": {
           "NSAllowsArbitraryLoads": false
@@ -20,7 +20,7 @@
     },
     "android": {
       "package": "institute.atheniq.app",
-      "versionCode": 5,
+      "versionCode": 6,
       "adaptiveIcon": {
         "backgroundColor": "#f7f3ea",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
