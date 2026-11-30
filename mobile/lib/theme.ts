@@ -1,20 +1,29 @@
-/** The console's palette, so the app and the registrar site look like one school. */
+/**
+ * The institute's palette, taken from the registrar site's own stylesheet
+ * (https://atheniq.institute/assets/styles.css) so the app and the site look
+ * like one school. The brand left green behind: paper and ink, with the navy
+ * signal for anything actionable, and the serif for display type.
+ */
+import { Platform } from "react-native";
+
 export const colors = {
-  canvas: "#070f0d",
-  surface: "#0d1917",
-  surface2: "#122220",
-  surface3: "#172c29",
-  line: "rgba(117, 168, 152, 0.18)",
-  lineStrong: "rgba(117, 168, 152, 0.32)",
-  ink: "#eaf4f0",
-  soft: "#a7bdb6",
-  faint: "#7a908a",
-  brand: "#10b981",
-  brandDeep: "#059669",
-  brandSoft: "#34d399",
-  warn: "#f5c168",
-  bad: "#f2777a",
-  info: "#7cb8f0",
+  canvas: "#f7f3ea",
+  surface: "#fffdf8",
+  surface2: "#efe9dc",
+  surface3: "#e5ddcb",
+  line: "rgba(18, 24, 31, 0.16)",
+  lineStrong: "rgba(18, 24, 31, 0.34)",
+  ink: "#12181f",
+  soft: "#5b6470",
+  faint: "#9aa1a9",
+  brand: "#1e3fa8",
+  brandDeep: "#1a3489",
+  brandSoft: "#e3e8f7",
+  brass: "#8f6a24",
+  good: "#1f6b45",
+  warn: "#8a5a12",
+  bad: "#8f2f2a",
+  info: "#1e3fa8",
 };
 
 export const radius = { sm: 8, md: 12, lg: 18, xl: 24, pill: 999 };
@@ -22,9 +31,12 @@ export const radius = { sm: 8, md: 12, lg: 18, xl: 24, pill: 999 };
 /** 4-point spacing scale. */
 export const space = (n: number) => n * 4;
 
+/** The site sets headings in Iowan Old Style and body copy in the system sans. */
+export const serif = Platform.select({ ios: "Iowan Old Style", default: "serif" });
+
 export const type = {
-  display: { fontSize: 30, lineHeight: 36, fontWeight: "700" as const, letterSpacing: -0.5 },
-  title: { fontSize: 22, lineHeight: 28, fontWeight: "700" as const, letterSpacing: -0.3 },
+  display: { fontSize: 30, lineHeight: 36, fontWeight: "700" as const, letterSpacing: -0.5, fontFamily: serif },
+  title: { fontSize: 22, lineHeight: 28, fontWeight: "700" as const, letterSpacing: -0.3, fontFamily: serif },
   heading: { fontSize: 17, lineHeight: 23, fontWeight: "600" as const },
   body: { fontSize: 15.5, lineHeight: 24 },
   small: { fontSize: 13, lineHeight: 18 },

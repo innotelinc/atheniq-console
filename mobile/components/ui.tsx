@@ -97,9 +97,9 @@ export function Button({
       ]}
     >
       {loading ? (
-        <ActivityIndicator color={variant === "primary" ? colors.canvas : colors.ink} />
+        <ActivityIndicator color={variant === "primary" ? colors.surface : colors.ink} />
       ) : (
-        <Text style={[styles.buttonText, variant === "primary" && { color: "#04120d" }]}>{label}</Text>
+        <Text style={[styles.buttonText, variant === "primary" && { color: colors.surface }]}>{label}</Text>
       )}
     </Pressable>
   );
