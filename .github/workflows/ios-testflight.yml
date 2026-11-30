@@ -96,7 +96,9 @@ jobs:
         run: npx tsc --noEmit
 
       # The build number has to move on every upload or App Store Connect rejects
-      # the build as a duplicate; the run number is unique and monotonic. The
+      # the build as a duplicate. The run counter always moves, and it is the
+      # floor; a build number someone set in app.json wins when it is higher, so
+      # the number written down for a release is the one Apple receives. The
       # marketing version only changes when someone asks for it.
       - name: Stamp versions
         working-directory: mobile
@@ -106,7 +108,9 @@ jobs:
           node -e '
             const fs = require("fs");
             const app = JSON.parse(fs.readFileSync("app.json", "utf8"));
-            app.expo.ios.buildNumber = String(process.env.GITHUB_RUN_NUMBER);
+            const floor = Number(process.env.GITHUB_RUN_NUMBER) || 1;
+            const declared = Number(app.expo.ios.buildNumber) || 0;
+            app.expo.ios.buildNumber = String(Math.max(floor, declared));
             if (process.env.VERSION_INPUT) app.expo.version = process.env.VERSION_INPUT;
             fs.writeFileSync("app.json", JSON.stringify(app, null, 2) + "\n");
             console.log(`version ${app.expo.version} (${app.expo.ios.buildNumber})`);
