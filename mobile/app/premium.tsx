@@ -179,7 +179,7 @@ const styles = StyleSheet.create({
   title: { ...type.display, fontSize: 27, lineHeight: 32, color: colors.ink },
   row: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: space(2) },
   planName: { ...type.heading, color: colors.ink },
-  price: { ...type.small, color: colors.brandSoft, fontWeight: "700" },
+  price: { ...type.small, color: colors.brand, fontWeight: "700" },
   benefitTitle: { ...type.heading, color: colors.ink, fontSize: 15.5 },
   legal: { flexDirection: "row", justifyContent: "center", gap: space(2) },
   legalLink: { ...type.small, color: colors.info, textDecorationLine: "underline" },

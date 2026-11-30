@@ -242,7 +242,7 @@ const styles = StyleSheet.create({
   paragraph: { ...type.body, color: colors.soft },
   quote: {
     ...type.body,
-    color: colors.brandSoft,
+    color: colors.brand,
     fontStyle: "italic",
     borderLeftWidth: 2,
     borderLeftColor: colors.brandDeep,
@@ -299,11 +299,11 @@ const styles = StyleSheet.create({
   doneBanner: {
     alignSelf: "flex-start",
     borderRadius: radius.pill,
-    backgroundColor: "rgba(16,185,129,0.14)",
+    backgroundColor: "rgba(30,63,168,0.14)",
     borderWidth: 1,
-    borderColor: "rgba(16,185,129,0.4)",
+    borderColor: "rgba(30,63,168,0.4)",
     paddingHorizontal: space(3),
     paddingVertical: 4,
   },
-  doneText: { color: colors.brandSoft, fontSize: 12, fontWeight: "700", letterSpacing: 0.6 },
+  doneText: { color: colors.brand, fontSize: 12, fontWeight: "700", letterSpacing: 0.6 },
 });

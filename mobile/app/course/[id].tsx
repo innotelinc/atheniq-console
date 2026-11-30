@@ -486,8 +486,8 @@ const styles = StyleSheet.create({
   footnote: { ...type.tiny, color: colors.faint, marginTop: space(4), lineHeight: 16 },
   referenceBox: {
     borderWidth: 1,
-    borderColor: "rgba(245,193,104,0.4)",
-    backgroundColor: "rgba(245,193,104,0.06)",
+    borderColor: "rgba(138,90,18,0.4)",
+    backgroundColor: "rgba(138,90,18,0.06)",
     borderRadius: radius.md,
     padding: space(3),
     gap: space(1),
@@ -519,10 +519,10 @@ const styles = StyleSheet.create({
   offlineTitle: { ...type.small, color: colors.ink, fontWeight: "600" },
   notice: {
     borderWidth: 1,
-    borderColor: "rgba(16,185,129,0.4)",
-    backgroundColor: "rgba(16,185,129,0.08)",
+    borderColor: "rgba(30,63,168,0.4)",
+    backgroundColor: "rgba(30,63,168,0.08)",
     borderRadius: radius.md,
     padding: space(3),
   },
-  noticeText: { ...type.small, color: colors.brandSoft, lineHeight: 19 },
+  noticeText: { ...type.small, color: colors.brand, lineHeight: 19 },
 });

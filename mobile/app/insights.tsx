@@ -138,7 +138,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: "row", gap: space(3) },
   rowBetween: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   section: { ...type.tiny, color: colors.faint, fontWeight: "700", letterSpacing: 1.2, marginTop: space(3) },
-  code: { ...type.tiny, color: colors.brandSoft, fontWeight: "700", letterSpacing: 1 },
+  code: { ...type.tiny, color: colors.brand, fontWeight: "700", letterSpacing: 1 },
   percent: { ...type.small, color: colors.soft, fontWeight: "700" },
   courseTitle: { ...type.heading, color: colors.ink },
 });

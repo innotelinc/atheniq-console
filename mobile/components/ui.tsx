@@ -52,11 +52,11 @@ export function Muted({ children }: { children: React.ReactNode }) {
 export function Chip({ label, tone = "default" }: { label: string; tone?: "default" | "brand" | "warn" | "bad" }) {
   const toneStyle =
     tone === "brand"
-      ? { borderColor: "rgba(16,185,129,0.45)", color: colors.brandSoft }
+      ? { borderColor: "rgba(30,63,168,0.45)", color: colors.brand }
       : tone === "warn"
-        ? { borderColor: "rgba(245,193,104,0.45)", color: colors.warn }
+        ? { borderColor: "rgba(138,90,18,0.45)", color: colors.warn }
         : tone === "bad"
-          ? { borderColor: "rgba(242,119,122,0.45)", color: colors.bad }
+          ? { borderColor: "rgba(143,47,42,0.45)", color: colors.bad }
           : { borderColor: colors.line, color: colors.soft };
   return (
     <View style={[styles.chip, { borderColor: toneStyle.borderColor }]}>
@@ -91,7 +91,7 @@ export function Button({
         variant === "primary" && styles.buttonPrimary,
         variant === "ghost" && styles.buttonGhost,
         variant === "quiet" && styles.buttonQuiet,
-        isDisabled && { opacity: 0.5 },
+        isDisabled && styles.buttonDisabled,
         pressed && !isDisabled && { opacity: 0.85 },
         style,
       ]}
@@ -99,7 +99,7 @@ export function Button({
       {loading ? (
         <ActivityIndicator color={variant === "primary" ? colors.surface : colors.ink} />
       ) : (
-        <Text style={[styles.buttonText, variant === "primary" && { color: colors.surface }]}>{label}</Text>
+        <Text style={[styles.buttonText, variant === "primary" && { color: colors.surface }, isDisabled && { color: colors.soft }]}>{label}</Text>
       )}
     </Pressable>
   );
@@ -211,6 +211,13 @@ const styles = StyleSheet.create({
   buttonPrimary: { backgroundColor: colors.brand },
   buttonGhost: { borderWidth: 1, borderColor: colors.lineStrong, backgroundColor: colors.surface2 },
   buttonQuiet: { backgroundColor: "transparent" },
+  // Fading the button left white text on half-strength navy — 2.4:1 on paper.
+  // A disabled button reads as inert by being flat and grey, not by going pale.
+  buttonDisabled: {
+    backgroundColor: colors.surface3,
+    borderWidth: 1,
+    borderColor: colors.line,
+  },
   buttonText: { fontSize: 15.5, fontWeight: "700", color: colors.ink },
   field: { gap: space(1.5) },
   fieldLabel: { ...type.tiny, color: colors.faint, textTransform: "uppercase", fontWeight: "700" },
@@ -239,8 +246,8 @@ const styles = StyleSheet.create({
   loading: { flexDirection: "row", gap: space(2), alignItems: "center", paddingVertical: space(4) },
   error: {
     borderWidth: 1,
-    borderColor: "rgba(242,119,122,0.4)",
-    backgroundColor: "rgba(242,119,122,0.08)",
+    borderColor: "rgba(143,47,42,0.4)",
+    backgroundColor: "rgba(143,47,42,0.08)",
     borderRadius: radius.md,
     padding: space(3),
   },

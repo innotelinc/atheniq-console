@@ -16,5 +16,5 @@ export default function NotFound() {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.canvas, alignItems: "center", justifyContent: "center", gap: space(3), padding: space(6) },
   title: { ...type.title, color: colors.ink, textAlign: "center" },
-  link: { ...type.body, color: colors.brandSoft },
+  link: { ...type.body, color: colors.brand },
 });

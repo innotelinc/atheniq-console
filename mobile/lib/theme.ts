@@ -15,7 +15,8 @@ export const colors = {
   lineStrong: "rgba(18, 24, 31, 0.34)",
   ink: "#12181f",
   soft: "#5b6470",
-  faint: "#9aa1a9",
+  /** 4.8:1 on the canvas; the dark palette's faint was 2.4:1 here. */
+  faint: "#646d78",
   brand: "#1e3fa8",
   brandDeep: "#1a3489",
   brandSoft: "#e3e8f7",
