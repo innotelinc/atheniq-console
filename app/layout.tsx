@@ -12,7 +12,7 @@ import { ROLE_LABELS } from "@/lib/staff-policy";
 export const metadata: Metadata = {
   title: "AthenIQ — Course & School Management",
   description:
-    "Create, generate and publish AthenIQ courses; manage degree plans and award certificates and degrees through Signara.",
+    "Manage degree plans and award certificates and degrees through Signara. Course authoring is the institution console.",
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
@@ -28,6 +28,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   }
 
   const staff = await currentStaff();
+
+  // Course authoring belongs to the institution console; this sidebar links to
+  // it rather than duplicating the catalog.
+  const catalogUrl = (process.env.INSTITUTION_CONSOLE_URL || "https://registrar.atheniq.institute").replace(/\/+$/, "");
 
   // Public pages a visitor reaches without a session wear a header of public
   // links. The console sidebar is a set of doors that each answer with the
@@ -73,10 +77,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <BrandMark />
               <span className="brand-text">
                 <span className="brand-name">AthenIQ</span>
-                <span className="brand-sub">Registrar console</span>
+                <span className="brand-sub">Records console</span>
               </span>
             </div>
-            <Nav role={staff?.role} />
+            <Nav role={staff?.role} catalogUrl={catalogUrl} />
             <div className="sidebar-foot">
               {authEnabled() && staff ? (
                 <>
@@ -89,7 +93,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               ) : (
                 <>
                   <span className="small">Innotel Labs · AthenIQ</span>
-                  <span className="small">Course engine · Signara</span>
+                  <span className="small">Awards · Signara</span>
                 </>
               )}
             </div>

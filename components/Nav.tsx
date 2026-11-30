@@ -59,31 +59,6 @@ const GROUPS: {
     ],
   },
   {
-    label: "Teach",
-    items: [
-      {
-        href: "/courses",
-        label: "Courses",
-        icon: (
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5z" />
-            <path d="M4 5.5v15" />
-          </svg>
-        ),
-      },
-      {
-        href: "/generate",
-        label: "Course studio",
-        icon: (
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" />
-            <circle cx="12" cy="12" r="3.2" />
-          </svg>
-        ),
-      },
-    ],
-  },
-  {
     label: "Award",
     items: [
       {
@@ -169,7 +144,7 @@ const GROUPS: {
   },
 ];
 
-export function Nav({ role }: { role?: StaffRole }) {
+export function Nav({ role, catalogUrl }: { role?: StaffRole; catalogUrl?: string }) {
   const pathname = usePathname() || "/";
   return (
     <nav className="nav">
@@ -194,6 +169,14 @@ export function Nav({ role }: { role?: StaffRole }) {
             })}
         </div>
       ))}
+      {catalogUrl ? (
+        <div className="nav-group">
+          <span className="nav-label">Catalog</span>
+          <a className="nav-link" href={`${catalogUrl}/courses`}>
+            Course catalog ↗
+          </a>
+        </div>
+      ) : null}
     </nav>
   );
 }

@@ -31,11 +31,39 @@ const PUBLIC_PATHS = [
   // The digest answers a scheduler holding DIGEST_TOKEN; the route itself
   // rejects anything without a valid token or a registrar session.
   /^\/api\/health\/digest(\/|$)/,
+  // RevenueCat's server-to-server events. RevenueCat has no console session;
+  // the route compares the bearer token itself, in constant time.
+  /^\/api\/internal\/revenuecat(\/|$)/,
   /^\/_next\//,
   /^\/favicon\.ico$/,
 ];
 
 const PUBLIC_SITE = /^\/site(\/|$)/;
+
+/**
+ * Where course authoring lives. This app keeps awards, degree plans and the
+ * internal routes the bridge calls; the catalog has one owner — the institution
+ * console at the registrar host — and these pages point there instead of
+ * offering a second place to add, edit, generate or remove a course.
+ */
+const CATALOG_OWNER = (process.env.INSTITUTION_CONSOLE_URL || "https://registrar.atheniq.institute").replace(/\/+$/, "");
+const CATALOG_PATHS = [/^\/courses(\/|$)/, /^\/generate(\/|$)/];
+/** The institution's own children of /courses, spelled the same way there. */
+const CATALOG_CHILDREN = /^\/courses\/(new|generate|sync|import)\/?$/;
+
+/**
+ * Where a catalog path ends up on the institution console. The two apps do not
+ * spell every page alike: the generator is `/courses/generate` over there, and a
+ * course record is addressed by its code rather than by this app's id — so an old
+ * `/courses/<id>` lands on the institution's catalog instead of on a 404.
+ */
+function catalogTarget(pathname: string): string | null {
+  if (!CATALOG_PATHS.some((pattern) => pattern.test(pathname))) return null;
+  if (pathname === "/generate" || pathname === "/generate/") return "/courses/generate";
+  if (pathname.startsWith("/generate/")) return "/courses";
+  if (CATALOG_CHILDREN.test(pathname)) return pathname.replace(/\/+$/, "");
+  return "/courses";
+}
 
 /**
  * The student portal is not the console: it authenticates a learner account with
@@ -88,6 +116,13 @@ export async function middleware(request: NextRequest) {
       url.pathname = pathname === "/" ? "/site" : `/site${pathname}`;
     }
     return NextResponse.rewrite(url, { request: { headers } });
+  }
+
+  // Authoring moved to the institution console. A redirect rather than a 404
+  // keeps an old bookmark useful; /api/* and the public site are untouched.
+  const target = catalogTarget(pathname);
+  if (target) {
+    return NextResponse.redirect(new URL(target + search, CATALOG_OWNER), 308);
   }
 
   if (PUBLIC_SITE.test(pathname)) {

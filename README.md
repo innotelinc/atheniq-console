@@ -1,9 +1,11 @@
 # AthenIQ — Course & School Management Console
 
-The registrar console behind [atheniq.institute](https://atheniq.institute) and
-[atheniq.courses](https://atheniq.courses): create and generate courses, publish
-them with their price and catalog placement, manage degree plans, and award
-certificates and degrees through Signara.
+The records and awards service behind [atheniq.institute](https://atheniq.institute)
+and [atheniq.courses](https://atheniq.courses): manage degree plans and award
+certificates and degrees through Signara. Course authoring — adding, editing,
+generating and removing a course — belongs to the institution console at
+`registrar.atheniq.institute`; this app's `/courses` and `/generate` pages
+redirect there (`INSTITUTION_CONSOLE_URL`).
 
 It is a self-hosted Next.js app (Node, no external services required) that speaks
 the same shapes the AthenIQ platform already publishes — runtime keys
@@ -17,8 +19,9 @@ npm run dev        # http://localhost:3100
 
 ### Hosting
 
-The console is published at `https://registrar.atheniq.institute` through the
-Cerulean stack on `192.168.1.71`:
+The console is published at its own host — not `registrar.atheniq.institute`,
+which belongs to the institution console — through the Cerulean stack on
+`192.168.1.71`:
 
 - **DNS** — Technitium, zone `atheniq.institute`. A 300-second A record for
   `registrar` points at the edge's public address, `73.68.203.71` (the same
