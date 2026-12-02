@@ -2,7 +2,7 @@
   "appId": "6835960485",
   "bundleId": "institute.atheniq.app",
   "teamId": "BH7WW2BR39",
-  "version": "1.2.0",
+  "version": "1.1.0",
   "locale": "en-US",
   "copyright": "2026 Innotel Labs",
   "primaryCategory": "EDUCATION",
@@ -35,6 +35,6 @@
       }
     ]
   },
-  "whatsNew": "The Institute tab reads the school's own site: the intake that is open with its deadlines, all four programs and their fees, how the Institute works, and credential verification. AthenIQ Plus keeps the whole library offline, adds the AI study coach and study analytics, and moves certificate requests to the front of the registrar's queue. The app remains free for browsing, lessons, progress and certificates.",
+  "whatsNew": "AthenIQ 1.1 brings the Institute into the app: an Institute tab with the intake that is open and its deadlines, all four programs and their fees, how the Institute works, and credential verification. AthenIQ Plus is now available - keep the whole library offline, ask the AI study coach about the lesson in front of you, see your pace and the modules that need another pass, and have certificate requests reviewed first. The app stays free for browsing, lessons, progress and certificates, and Restore Purchases is on the subscription screen.",
   "reviewNotes": "AthenIQ Plus is an auto-renewable subscription sold in the app: monthly (institute.atheniq.plus.monthly) and yearly (institute.atheniq.plus.yearly), in one subscription group. The app is fully usable without it. The paywall is at Account → Upgrade to AthenIQ Plus and lists title, length, price, renewal terms, Terms of Use and Privacy Policy, with Restore Purchases. Use the sandbox learner account supplied above."
 }

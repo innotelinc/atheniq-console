@@ -77,7 +77,7 @@ caret range.
 
 ## App configuration
 
-`app.json` carries version `1.1.0` / iOS build `2` / Android `versionCode 2`.
+`app.json` carries version `1.1.0` / iOS build `8` / Android `versionCode 8`.
 `eas.json` has development, preview and production profiles plus a submit block
 for App Store and Play.
 
