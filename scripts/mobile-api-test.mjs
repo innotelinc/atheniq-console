@@ -326,7 +326,7 @@ check(anonymousOffline.status === 401, "the bundle is not public");
 // server**, and the refusal tells the app what to sell - a client that cleared
 // its own storage would otherwise get a fresh quota.
 // A second *free* course, enrolled first: the quota is checked after the
-// enrolment, so an unenrolled course would answer 409 and prove nothing.
+// enrollment, so an unenrolled course would answer 409 and prove nothing.
 const another = catalog.data.courses.find(
   (candidate) => candidate.id !== course.id && !candidate.price?.amountCents,
 );
@@ -429,7 +429,7 @@ if (!WEBHOOK_TOKEN) {
 
   const paidInsights = await call("/analytics", { token });
   check(paidInsights.status === 200, "insights open for a Plus learner");
-  check(paidInsights.data?.totals?.enrolled >= 1, "the insights count the learner's enrolments");
+  check(paidInsights.data?.totals?.enrolled >= 1, "the insights count the learner's enrollments");
 
   const secondBundle = await call(`/offline?courseId=${encodeURIComponent(another.id)}`, { token });
   check(secondBundle.status === 200, "Plus keeps a second course offline");

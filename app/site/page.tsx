@@ -513,7 +513,7 @@ export default function SiteHome() {
             <h3 style={{ marginTop: 22 }}>International learners</h3>
             <p className="small muted">
               {brand.siteName} is online and borderless, but some programs lead to licensure. Check the requirements
-              of the state or country where you intend to practise before enrolling.
+              of the state or country where you intend to practice before enrolling.
             </p>
             <p className="small muted" style={{ marginTop: 18 }}>
               Questions: <a href={`mailto:${ADMISSIONS_EMAIL}`}>{ADMISSIONS_EMAIL}</a>. The registrar’s office

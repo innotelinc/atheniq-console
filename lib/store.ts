@@ -100,7 +100,7 @@ export function getDb(): Database {
 }
 
 /**
- * Serialise every mutation: the console is a single-writer admin surface and
+ * Serialize every mutation: the console is a single-writer admin surface and
  * two route handlers can otherwise interleave a read-modify-write on the store.
  */
 export async function mutate<T>(fn: (db: Database) => T | Promise<T>): Promise<T> {

@@ -105,7 +105,7 @@ export default async function StudentsPage({
         <PageHead
           eyebrow="Student administration"
           title="Students"
-          subtitle="Admissions, enrolments, billing and grades in one place. This is the record the student portal shows, so what you change here is what the student sees."
+          subtitle="Admissions, enrollments, billing and grades in one place. This is the record the student portal shows, so what you change here is what the student sees."
         />
 
         {note ? (
@@ -131,7 +131,7 @@ export default async function StudentsPage({
           <div className="stack mt">
             <div className="stats">
               <Stat label="Students" value={db.learners.length} />
-              <Stat label="Enrolments" value={totals.courses} />
+              <Stat label="Enrollments" value={totals.courses} />
               <Stat label="Credits earned" value={totals.credits} />
               <Stat label="Outstanding" value={money(totals.outstanding)} hint="Claimed or pending" />
             </div>

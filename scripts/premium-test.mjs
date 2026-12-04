@@ -148,12 +148,12 @@ test("store events renew, lapse and refund without ever shortening a paid term e
   assert.equal(renewal?.store, "app_store");
   assert.equal(renewal?.lastEventId, "evt_2");
 
-  const cancelled = membershipFromEvent(
+  const canceled = membershipFromEvent(
     { type: "CANCELLATION", app_user_id: "lrn_1", expiration_at_ms: Date.parse(FUTURE) },
     "lrn_1",
     NOW,
   );
-  assert.equal(cancelled?.status, "active", "auto-renew off is not a refund");
+  assert.equal(canceled?.status, "active", "auto-renew off is not a refund");
 
   const expired = membershipFromEvent(
     { type: "EXPIRATION", app_user_id: "lrn_1", expiration_at_ms: Date.parse(PAST) },

@@ -182,7 +182,7 @@ export function synthesizeDraft(input: SynthesisInput): CourseDraft {
     `Explain what ${topic.toLowerCase()} is, where it applies and where it does not.`,
     `Apply ${topic.toLowerCase()} to a real task from the learner's own role.`,
     "Judge the quality of an output against a stated standard, and say what would change the judgement.",
-    "Produce a documented artefact another practitioner could follow.",
+    "Produce a documented artifact another practitioner could follow.",
     `Work within the rules, constraints and review steps that govern ${topic.toLowerCase()}.`,
     "Reflect on what worked, what failed, and what to change next time.",
   ];
@@ -197,7 +197,7 @@ export function synthesizeDraft(input: SynthesisInput): CourseDraft {
   return {
     code,
     title: deriveTitle(input.idea) || topic,
-    summary: `A ${credits}-credit ${level}-level course on ${topic.toLowerCase()} for ${input.audience || "working adults"}. Learners leave with a documented method, a graded artefact and the judgement to know when the method fails.`,
+    summary: `A ${credits}-credit ${level}-level course on ${topic.toLowerCase()} for ${input.audience || "working adults"}. Learners leave with a documented method, a graded artifact and the judgement to know when the method fails.`,
     description: `This course teaches ${topic.toLowerCase()} by doing it. Each module pairs a short reading with a worked example, then asks the learner to apply the method to a case from their own work. Graded work is assessed against a published rubric, and the course ends in a scoped project and a proctored final examination. Pass at 60% for credit.`,
     outcomes,
     audience: input.audience || "Working adults and career changers",
@@ -255,7 +255,7 @@ const INTENTS: Intent[] = [
   },
   {
     match: /\b(practical|hands-on|applied|workshop|do the work)\b/i,
-    changes: ["Converted readings into labs and added a project artefact per module."],
+    changes: ["Converted readings into labs and added a project artifact per module."],
     apply: (draft) => {
       const next = clone(draft);
       next.modules = next.modules.map((module, i) => ({
@@ -470,7 +470,7 @@ export function reviseDraft(draft: CourseDraft, instruction: string): RevisionRe
   if (wantsOutcome) {
     next.outcomes = [
       ...next.outcomes,
-      `Demonstrate ${deriveTopic(instruction).toLowerCase()} in a graded artefact.`,
+      `Demonstrate ${deriveTopic(instruction).toLowerCase()} in a graded artifact.`,
     ];
     changes.push("Added a learning outcome tied to the new capability.");
   }

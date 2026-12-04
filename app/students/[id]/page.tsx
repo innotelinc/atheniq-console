@@ -290,7 +290,7 @@ export default async function StudentPage({
             >
               <div className="card-body stack-sm">
                 {enrollments.length === 0 ? (
-                  <span className="small muted">Enrol the student in a course first.</span>
+                  <span className="small muted">Enroll the student in a course first.</span>
                 ) : (
                   <form action="/api/students/completion" method="post" className="stack-sm">
                     <input type="hidden" name="learnerId" value={learner.id} />

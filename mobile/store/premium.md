@@ -105,7 +105,7 @@ Paste into "Notes for Review":
 > https://atheniq.institute/terms · Privacy: https://atheniq.institute/privacy
 
 Apple requires the paywall to show the subscription title, length and price,
-that payment is charged to the Apple account, that it renews unless cancelled
+that payment is charged to the Apple account, that it renews unless canceled
 24 hours before the end, and links to Terms (EULA) and Privacy. The screen has
 all four.
 

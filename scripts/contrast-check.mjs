@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * The console's colour contract.
+ * The console's color contract.
  *
- * A typechecker cannot see that a colour variable changed role: `brandSoft` was
+ * A typechecker cannot see that a color variable changed role: `brandSoft` was
  * mint *text* in the dark theme and became a pale lavender *tint* in the paper
  * one, so course codes and prices stayed the same variable and went to roughly
  * 1.2:1. Nothing failed; the text was simply invisible. This script reads the
@@ -45,7 +45,7 @@ const PAIRS = [
   ["card", "brand", SMALL, ".btn.primary label"],
   ["ink", "signal-soft", SMALL, ".nav-link.active, .module-num, .lesson-type.lab"],
   ["brand", "signal-soft", SMALL, ".module-num digits"],
-  // state colours, which are small text on a tinted chip
+  // state colors, which are small text on a tinted chip
   ["ok", "surface", SMALL, ".chip.ok, .banner.ok"],
   ["warn", "surface", SMALL, ".chip.warn, .banner.warn"],
   ["bad", "surface", SMALL, ".chip.bad, .banner.bad"],
@@ -77,19 +77,19 @@ function readTokens(css) {
 
 const tokens = readTokens(raw);
 
-/** Follow var() aliases to a literal colour, and refuse anything unreadable. */
-function colourOf(name, seen = new Set()) {
+/** Follow var() aliases to a literal color, and refuse anything unreadable. */
+function colorOf(name, seen = new Set()) {
   if (seen.has(name)) throw new Error(`var() cycle at --${name}`);
   seen.add(name);
   const value = tokens.get(name);
   if (!value) throw new Error(`--${name} is not defined in :root`);
   const alias = /^var\(--([a-z0-9-]+)\)$/.exec(value);
-  if (alias) return colourOf(alias[1], seen);
+  if (alias) return colorOf(alias[1], seen);
   const hex = /^#([0-9a-f]{6})$/i.exec(value);
   if (hex) return hex[1];
   const rgba = /^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i.exec(value);
   if (rgba) return [1, 2, 3].map((i) => Number(rgba[i]).toString(16).padStart(2, "0")).join("");
-  throw new Error(`--${name} is not a colour (${value}); translucency cannot be measured`);
+  throw new Error(`--${name} is not a color (${value}); translucency cannot be measured`);
 }
 
 function luminance(hex) {
@@ -108,8 +108,8 @@ const rows = [];
 for (const [fg, bg, threshold, use] of PAIRS) {
   let fgHex, bgHex;
   try {
-    fgHex = colourOf(fg);
-    bgHex = colourOf(bg);
+    fgHex = colorOf(fg);
+    bgHex = colorOf(bg);
   } catch (error) {
     failures += 1;
     rows.push(`FAIL  ${fg} on ${bg}: ${error.message}`);

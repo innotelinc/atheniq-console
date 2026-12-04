@@ -1030,7 +1030,7 @@ export function buildSeed(): Database {
           content: `Drafted **${seedDraft.title}** — ${seedDraft.modules.length} modules, ${seedDraft.modules.reduce(
             (n, m) => n + m.lessons.length,
             0,
-          )} lessons, ${seedDraft.credits} credits. Tell me what to change: length, rigour, audience, a module to add, the title, the assessment mix.`,
+          )} lessons, ${seedDraft.credits} credits. Tell me what to change: length, rigor, audience, a module to add, the title, the assessment mix.`,
         },
       ],
       courseId: null,

@@ -162,7 +162,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
           <p className="disclosure">
             {brand.siteName} is a program of Innotel Labs. Accreditation and state-authorization disclosures are
             provided in the catalog and with an offer of admission. Program graduates must meet the licensure
-            requirements of the state or country in which they intend to practise. Tuition and calendar are for the
+            requirements of the state or country in which they intend to practice. Tuition and calendar are for the
             Spring 2027 cohort and may change for later cohorts.
           </p>
 

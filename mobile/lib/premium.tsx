@@ -27,7 +27,7 @@ interface PremiumContextValue {
   storeConfigured: boolean;
   isPlus: boolean;
   refresh: () => Promise<void>;
-  buy: (productId: string) => Promise<{ purchased: boolean; cancelled: boolean }>;
+  buy: (productId: string) => Promise<{ purchased: boolean; canceled: boolean }>;
   restore: () => Promise<void>;
 }
 

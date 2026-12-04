@@ -47,14 +47,14 @@ export async function storePackages(): Promise<StorePackage[]> {
   }));
 }
 
-function cancelled(error: unknown): boolean {
-  const value = error as { userCancelled?: boolean; code?: string } | null;
-  return Boolean(value?.userCancelled) || value?.code === "1";
+function canceled(error: unknown): boolean {
+  const value = error as { userCanceled?: boolean; code?: string } | null;
+  return Boolean(value?.userCanceled) || value?.code === "1";
 }
 
 export async function purchaseProduct(
   productId: string,
-): Promise<{ purchased: boolean; cancelled: boolean }> {
+): Promise<{ purchased: boolean; canceled: boolean }> {
   if (!apiKey) throw new Error("Subscriptions are available in the App Store and Play Store builds.");
   const offerings = await Purchases.getOfferings();
   const pkg = (offerings.current?.availablePackages ?? []).find(
@@ -63,9 +63,9 @@ export async function purchaseProduct(
   if (!pkg) throw new Error("That plan is not available in this store yet.");
   try {
     await Purchases.purchasePackage(pkg);
-    return { purchased: true, cancelled: false };
+    return { purchased: true, canceled: false };
   } catch (error) {
-    if (cancelled(error)) return { purchased: false, cancelled: true };
+    if (canceled(error)) return { purchased: false, canceled: true };
     throw error;
   }
 }

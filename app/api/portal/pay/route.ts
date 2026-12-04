@@ -62,7 +62,7 @@ export async function POST(request: Request) {
     amountCents: purchase.amountCents || coursePriceCents(course),
     email: learner.email,
     successUrl: `${origin}/portal?paid=${encodeURIComponent(purchase.reference)}`,
-    cancelUrl: `${origin}/portal?cancelled=1`,
+    cancelUrl: `${origin}/portal?canceled=1`,
   });
 
   if ("error" in session) {

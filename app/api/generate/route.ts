@@ -87,7 +87,7 @@ export async function POST(request: Request) {
         at,
         engine,
         content: generated.draft
-          ? `Drafted **${finalDraft.title}** — ${finalDraft.modules.length} modules, ${finalDraft.modules.reduce((n, m) => n + m.lessons.length, 0)} lessons, ${finalDraft.credits} credits. Tell me what to change: length, rigour, audience, a module to add, the title, the assessment mix.`
+          ? `Drafted **${finalDraft.title}** — ${finalDraft.modules.length} modules, ${finalDraft.modules.reduce((n, m) => n + m.lessons.length, 0)} lessons, ${finalDraft.credits} credits. Tell me what to change: length, rigor, audience, a module to add, the title, the assessment mix.`
           : `Drafted **${finalDraft.title}** — ${finalDraft.modules.length} modules, ${finalDraft.modules.reduce((n, m) => n + m.lessons.length, 0)} lessons, ${finalDraft.credits} credits.\n\nI built this with the curriculum rules engine${generated.error ? ` (${generated.error})` : " because no model gateway is configured"}. The structure is complete and publishable; tell me what to change and I will apply it.`,
       },
     ],

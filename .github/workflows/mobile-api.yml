@@ -2,7 +2,7 @@ name: Mobile API
 
 # The app is a separate client with its own auth, pricing and progress rules, so
 # its contract gets its own job: build the console, run it, exercise every route
-# the app uses — including the paid enrolment and the registrar's confirmation.
+# the app uses — including the paid enrollment and the registrar's confirmation.
 on:
   push:
     branches: [main]

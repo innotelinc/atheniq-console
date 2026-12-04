@@ -42,7 +42,7 @@ export default function PremiumScreen() {
       setNotice("");
       try {
         const result = await buy(productId);
-        if (result.cancelled) setNotice("Purchase cancelled. Nothing was charged.");
+        if (result.canceled) setNotice("Purchase canceled. Nothing was charged.");
         else setNotice("Welcome to AthenIQ Plus. Everything below is unlocked.");
       } catch (caught) {
         setError(errorMessage(caught));
@@ -144,7 +144,7 @@ export default function PremiumScreen() {
             ) : null}
             <Muted>
               Payment is charged to your store account at confirmation. A subscription renews unless
-              it is cancelled at least 24 hours before the period ends. Manage or cancel it in your
+              it is canceled at least 24 hours before the period ends. Manage or cancel it in your
               store account.
             </Muted>
             <Divider />

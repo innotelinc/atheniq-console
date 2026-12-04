@@ -325,7 +325,7 @@ data/                   store, published bundles, certificates (gitignored)
 
 ## Notes and limits
 
-- **Storage is a JSON store** (`data/store.json`, atomic writes, serialised
+- **Storage is a JSON store** (`data/store.json`, atomic writes, serialized
   mutations) because this is a single-operator registrar surface. The domain
   types are the migration boundary: swapping in Postgres/D1 means reimplementing
   `lib/store.ts`, nothing else.
